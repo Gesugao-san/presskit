@@ -9,7 +9,11 @@ Badges of app stores and code hosts that publish their own, downloaded on 3 Dece
 | <img src="app-store-white.svg" alt="Download on the App Store" height="40"> | [`app-store-white.svg`](app-store-white.svg) | Apple's badge tool, [`…/download-on-the-app-store/white/en-us`](https://tools.applemediaservices.com/api/badges/download-on-the-app-store/white/en-us), for dark pages |
 | <img src="microsoft-store-dark.svg" alt="Download from the Microsoft Store" height="44"> | [`microsoft-store-dark.svg`](microsoft-store-dark.svg) | [`en-us dark.svg`](https://get.microsoft.com/images/en-us%20dark.svg) |
 | <img src="microsoft-store-light.svg" alt="Download from the Microsoft Store" height="44"> | [`microsoft-store-light.svg`](microsoft-store-light.svg) | [`en-us light.svg`](https://get.microsoft.com/images/en-us%20light.svg) |
-| <img src="f-droid.png" alt="Get it on F-Droid" height="56"> | [`f-droid.png`](f-droid.png) | F-Droid's English badge, 646×250, as [ObtainX ships it](https://github.com/bikram-agarwal/ObtainX/blob/c40c949/docs/assets/badge_fdroid.png); the original is on [f-droid.org/badge](https://f-droid.org/docs/Badges/), which the build environment cannot reach yet |
+| <img src="f-droid.svg" alt="Get it on F-Droid" height="56"> | [`f-droid.svg`](f-droid.svg), [`f-droid.png`](f-droid.png) | [`get-it-on.svg`](https://f-droid.org/badge/get-it-on.svg) and [`get-it-on.png`](https://f-droid.org/badge/get-it-on.png) from [f-droid.org/badge](https://f-droid.org/docs/Badges/) |
+| <img src="izzyondroid.svg" alt="Get it on IzzyOnDroid" height="48"> | [`izzyondroid.svg`](izzyondroid.svg), [`izzyondroid.png`](izzyondroid.png) | [`IzzyOnDroidButtonGreyBorder_nofont.svg`](https://gitlab.com/IzzyOnDroid/repo/-/blob/master/assets/IzzyOnDroidButtonGreyBorder_nofont.svg) and the original [`IzzyOnDroid.png`](https://gitlab.com/IzzyOnDroid/repo/-/blob/master/assets/IzzyOnDroid.png) of IzzyOnDroid/repo |
+| <img src="accrescent.png" alt="Get it on Accrescent" height="56"> | [`accrescent.png`](accrescent.png) | [`accrescent.app/badges/get-it-on.png`](https://accrescent.app/badges/get-it-on.png) |
+| <img src="flathub-dark.svg" alt="Get it on Flathub" height="48"> | [`flathub-dark.svg`](flathub-dark.svg) | [Flathub's badge API](https://flathub.org/badges), `?svg&locale=en` |
+| <img src="flathub-light.svg" alt="Get it on Flathub" height="48"> | [`flathub-light.svg`](flathub-light.svg) | Same, `?svg&locale=en&light` |
 | <img src="obtainium.png" alt="Get it on Obtainium" height="56"> | [`obtainium.png`](obtainium.png) | [`assets/graphics/badge_obtainium.png`](https://github.com/ImranR98/Obtainium/blob/c570dcc/assets/graphics/badge_obtainium.png) of ImranR98/Obtainium |
 | <img src="codeberg-blue-on-white.svg" alt="Get it on Codeberg" height="48"> | [`codeberg-blue-on-white.svg`](codeberg-blue-on-white.svg) | [`get-it-on-blue-on-white.svg`](https://codeberg.org/Codeberg/GetItOnCodeberg/src/commit/1cb9d4e/get-it-on-blue-on-white.svg) of Codeberg/GetItOnCodeberg |
 | <img src="codeberg-white-on-black.svg" alt="Get it on Codeberg" height="48"> | [`codeberg-white-on-black.svg`](codeberg-white-on-black.svg) | [`get-it-on-white-on-black.svg`](https://codeberg.org/Codeberg/GetItOnCodeberg/src/commit/1cb9d4e/get-it-on-white-on-black.svg), same |
@@ -23,6 +27,9 @@ These are not redrawn in the style of the buttons in [`badges/`](../README.md) o
 - App Store: [marketing guidelines](https://developer.apple.com/app-store/marketing/guidelines/). Other languages come from Apple's badge tool on `tools.applemediaservices.com`.
 - Microsoft Store: [badge page](https://apps.microsoft.com/badge), which also makes badges for a given app.
 - F-Droid: CC BY-SA 3.0 or GPL-3.0-or-later ([F-Droid artwork](https://github.com/f-droid/artwork/blob/c8c483a/REUSE.toml)); [badge docs](https://f-droid.org/docs/Badges/).
+- IzzyOnDroid: [usage terms](https://gitlab.com/IzzyOnDroid/repo/-/blob/master/assets/README.md). The badge carries IzzySoft's registered trademark: it may be used only unaltered (resizing is fine), only to link to an app on IzzyOnDroid, and never to promote anything else.
+- Accrescent: published by Accrescent for linking to an app there; no separate license given.
+- Flathub: [CC0](https://flathub.org/badges), like this repository.
 - Obtainium: part of Obtainium, GPL-3.0.
 - Codeberg: MIT, from Codeberg's own repository.
 - GitHub: the community badge is CC BY-SA 3.0, like the F-Droid design it follows; the GitHub mark stays GitHub's.
