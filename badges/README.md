@@ -1,6 +1,6 @@
 # badges
 
-"Get it on" buttons in the style of the app store badges: a rounded plate, the logo of the package manager on the left, a small caption on top and its name below. All of them are the same size, and each logo starts at the same place, so a row or a column of them lines up; the logos are scaled by eye so that they look equally big.
+"Get it on" buttons in the style of the app store badges: a rounded plate, the logo of the package manager on the left, a small caption on top and its name below. All of them are the same size, and each logo starts at the same place, so a row or a column of them lines up; each logo is fitted by what it actually draws, not by its canvas (many icons keep empty margins), and then scaled by eye so that they look equally big.
 
 | File | Size | What |
 |---|---|---|
@@ -12,10 +12,14 @@
 | [`install-with-winget-light.svg`](install-with-winget-light.svg) | 665×192 | White variant with a black border |
 | [`install-with-chocolatey.svg`](install-with-chocolatey.svg) | 665×192 | Black button with the Chocolatey logo |
 | [`install-with-chocolatey-light.svg`](install-with-chocolatey-light.svg) | 665×192 | White variant with a black border |
+| [`get-it-on-obtainx.svg`](get-it-on-obtainx.svg) | 665×192 | Black button with the ObtainX logo |
+| [`get-it-on-obtainx-light.svg`](get-it-on-obtainx-light.svg) | 665×192 | White variant with a black border |
+| [`get-it-on-gitlab.svg`](get-it-on-gitlab.svg) | 665×192 | Black button with the GitLab logo |
+| [`get-it-on-gitlab-light.svg`](get-it-on-gitlab-light.svg) | 665×192 | White variant with a black border |
 
 Each SVG has a PNG of the same name at twice the size (1330×384), for places that do not take SVG.
 
-The official badges of Google Play, the App Store and the Microsoft Store, unchanged, are in [`stores/`](stores/README.md).
+Badges that stores and code hosts publish themselves (Google Play, App Store, Microsoft Store, F-Droid, Obtainium, Codeberg, and a community one for GitHub) are in [`stores/`](stores/README.md), unchanged.
 
 The logos are the vector icons from [`icons/`](../icons/README.md), where their sources and terms are listed. The text in the SVG files is vector outlines, not a font, so the buttons look the same on GitHub and everywhere else. The font is [Google Sans](https://github.com/google/fonts/tree/main/ofl/googlesans) (SIL Open Font License), weight 500; it is only turned into outlines, not shipped.
 
