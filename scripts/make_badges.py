@@ -6,7 +6,8 @@ on top and the manager's name below, laid out like the Google Play badge.
 
 All text is turned into vector outlines, so the SVG looks the same everywhere,
 including GitHub, which shows README images without web fonts. Each badge is
-written as SVG and as a PNG twice the SVG size.
+written as SVG and as a PNG twice the SVG size. Logos come from badges/sources/: an SVG is
+nested as vector, a PNG (where upstream publishes no vector logo) is embedded.
 
 Needs Python 3 with fontTools, plus Playwright with Chromium for the PNG
 renders, and the Google Sans font (variable, SIL Open Font License,
@@ -18,6 +19,7 @@ Usage:
 """
 import argparse
 import asyncio
+import base64
 import re
 import sys
 from dataclasses import dataclass
@@ -72,6 +74,8 @@ class Badge:
 BADGES = (
     Badge(slug="get-it-on-unigetui", logo="unigetui.svg", caption="GET IT ON", name="UniGetUI"),
     Badge(slug="install-with-scoop", logo="scoop.svg", caption="INSTALL WITH", name="Scoop"),
+    Badge(slug="install-with-winget", logo="winget.png", caption="INSTALL WITH", name="WinGet"),
+    Badge(slug="install-with-chocolatey", logo="chocolatey.png", caption="INSTALL WITH", name="Chocolatey"),
 )
 
 
@@ -139,6 +143,22 @@ def embed_logo(svg_text: str, prefix: str, box: tuple[float, float, float]) -> s
             f'preserveAspectRatio="xMidYMid meet">{body.strip()}</svg>')
 
 
+def embed_raster(png: bytes, box: tuple[float, float, float]) -> str:
+    """Embeds a square PNG logo as a data URI, fitted into the square `box`."""
+    x, y, size = box
+    data = base64.b64encode(png).decode("ascii")
+    return (f'<image x="{x}" y="{y}" width="{size}" height="{size}" '
+            f'preserveAspectRatio="xMidYMid meet" href="data:image/png;base64,{data}"/>')
+
+
+def logo_markup(badge: Badge) -> str:
+    """The logo of `badge`, nested as vector when it is an SVG, else embedded as a PNG."""
+    source = SOURCES / badge.logo
+    if source.suffix.lower() == ".png":
+        return embed_raster(source.read_bytes(), ICON_BOX)
+    return embed_logo(source.read_text(encoding="utf-8"), f"{badge.slug}-", ICON_BOX)
+
+
 def badge_svg(badge: Badge, theme: Theme, caption_font: Outliner, name_font: Outliner) -> tuple[str, int]:
     """Builds the SVG of one badge and returns it with its width."""
     caption_path, _ = caption_font.path(badge.caption, TEXT_X, CAPTION["baseline"], CAPTION["cap"])
@@ -146,7 +166,7 @@ def badge_svg(badge: Badge, theme: Theme, caption_font: Outliner, name_font: Out
     text_right = max(caption_font.ink_right(badge.caption, CAPTION["cap"]),
                      name_font.ink_right(badge.name, NAME["cap"]))
     width = round(TEXT_X + text_right + RIGHT_PAD)
-    logo = embed_logo((SOURCES / badge.logo).read_text(encoding="utf-8"), f"{badge.slug}-", ICON_BOX)
+    logo = logo_markup(badge)
     label = f"{badge.caption.capitalize()} {badge.name}"
     inner = RADIUS - BORDER
     svg = (

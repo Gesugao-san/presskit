@@ -8,6 +8,10 @@ Press kit of [gesu](https://github.com/Gesugao-san/scoop-bucket), a personal [Sc
 |---|---|
 | [![Get it on UniGetUI](badges/get-it-on-unigetui.svg)](https://github.com/Gesugao-san/scoop-bucket#usage) | [![Get it on UniGetUI](badges/get-it-on-unigetui-light.svg)](https://github.com/Gesugao-san/scoop-bucket#usage) |
 | [![Install with Scoop](badges/install-with-scoop.svg)](https://github.com/Gesugao-san/scoop-bucket#usage) | [![Install with Scoop](badges/install-with-scoop-light.svg)](https://github.com/Gesugao-san/scoop-bucket#usage) |
+| ![Install with WinGet](badges/install-with-winget.svg) | ![Install with WinGet](badges/install-with-winget-light.svg) |
+| ![Install with Chocolatey](badges/install-with-chocolatey.svg) | ![Install with Chocolatey](badges/install-with-chocolatey-light.svg) |
+
+The bucket itself is on Scoop (and so in UniGetUI); the WinGet and Chocolatey buttons are for other projects that publish there, linked to their own package pages (`https://winstall.app/apps/<Id>` or `https://community.chocolatey.org/packages/<id>`, say).
 
 Every button comes as SVG and as a PNG at twice the size. In a README, set the height to keep them small; 56 px sits well next to text:
 
@@ -31,4 +35,4 @@ Scripts and how to rebuild them: [`title/`](title/README.md). For now these are 
 
 Everything made for the bucket (the title animations, the scripts, the layout of the buttons) is dedicated to the public domain under [CC0 1.0](LICENSE).
 
-Not covered by CC0: the logos inside the buttons. The UniGetUI logo comes from [Devolutions/UniGetUI](https://github.com/Devolutions/UniGetUI) and the Scoop logo from [ScoopInstaller/ScoopInstaller.github.io](https://github.com/ScoopInstaller/ScoopInstaller.github.io); both repositories are under the MIT License (copies in [`badges/sources/`](badges/sources/)), and the names and logos belong to their owners. The buttons only say where the bucket can be installed from; this bucket is not affiliated with or endorsed by UniGetUI, Devolutions or Scoop.
+Not covered by CC0: the logos inside the buttons. They stay under their owners' terms and the names and logos belong to their owners; where each comes from is in [`badges/`](badges/README.md#sources). The buttons only say where something can be installed from; this press kit is not affiliated with or endorsed by UniGetUI, Devolutions, Scoop, Microsoft or Chocolatey Software.
