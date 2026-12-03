@@ -13,6 +13,8 @@ Press kit of [gesu](https://github.com/Gesugao-san/scoop-bucket), a personal [Sc
 
 The bucket itself is on Scoop (and so in UniGetUI); the WinGet and Chocolatey buttons are for other projects that publish there, linked to their own package pages (`https://winstall.app/apps/<Id>` or `https://community.chocolatey.org/packages/<id>`, say).
 
+The official Google Play, App Store and Microsoft Store badges are in [`badges/stores/`](badges/stores/README.md), unchanged, as their owners require.
+
 Every button comes as SVG and as a PNG at twice the size. In a README, set the height to keep them small; 56 px sits well next to text:
 
 ```markdown
