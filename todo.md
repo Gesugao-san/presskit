@@ -14,4 +14,18 @@ For each store: take its official badge, unchanged, into [`badges/stores/`](badg
 
 Done: Google Play, App Store, Microsoft Store, Amazon Appstore, F-Droid, IzzyOnDroid, Accrescent, Flathub, Obtainium, Codeberg, GitHub (community badge) in [`badges/stores/`](badges/stores/README.md); ObtainX, GitLab and GitGud as our own buttons.
 
+## Clickable UniGetUI links (idea)
+
+GitHub drops links with schemes other than http(s), so the bucket's `unigetui://package?manager=scoop&source=gesu&id=<Package>` links are shown as text to copy. A small GitHub Pages site can make them clickable: one static page per package, such as `https://gesugao-san.github.io/scoop-bucket/open/NBT-Studio/`, which sends the browser on to the `unigetui://` link and, if nothing opens, says what to install and how to add the bucket, with the link to copy.
+
+Done before like this:
+- [couleurm/ddl](https://github.com/couleurm/ddl) ([site](http://couleurm.github.io/ddl)): a script generates one page per Scoop package; the page fetches the manifest's current download link, redirects to it, waits 1000 ms, then goes back or closes the tab. Its author shared it in [ScoopInstaller/scoopinstaller.github.io#74](https://github.com/ScoopInstaller/scoopinstaller.github.io/discussions/74), where a maintainer found a redirect page that never completed; the fixed wait was the weak spot.
+
+To decide and check first:
+- Static pages generated from `bucket/*.json` (by CI on each new manifest) rather than one `open.html?id=…`, which would be an open redirect. A `<meta http-equiv="refresh">` is enough; no fixed timeouts.
+- Where to host: the bucket's `docs/` (publishes the docs as a site too), a `gh-pages` branch, or this repository.
+- Which UniGetUI release first understands `unigetui://package` links: try `unigetui://package?manager=scoop&source=gesu&id=NBT-Studio` with Win+R before building anything.
+- The link finds the package only once the bucket is added in UniGetUI; the fallback text has to say so.
+- Bonus: a clickable "Manage with UniGetUI" button on each package page, maybe also a direct download link like ddl.
+
 [Back to the main README](README.md)
