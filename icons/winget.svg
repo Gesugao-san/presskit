@@ -1,42 +1,61 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="WinGet">
   <title>WinGet</title>
-  <!-- Vector redraw of the WinGet (Windows Package Manager) icon from microsoft/winget-cli. -->
+  <!-- Vector redraw of the WinGet (Windows Package Manager) icon from microsoft/winget-cli:
+       three trays stacked like folders, each in front of and lower than the one behind it. -->
   <defs>
     <linearGradient id="winget-back" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#A06A10"/>
-      <stop offset="1" stop-color="#93600A"/>
+      <stop offset="0" stop-color="#A26C12"/>
+      <stop offset="1" stop-color="#975F09"/>
     </linearGradient>
     <linearGradient id="winget-middle" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#C08830"/>
-      <stop offset="1" stop-color="#B57D26"/>
+      <stop offset="0" stop-color="#C28B33"/>
+      <stop offset="1" stop-color="#B98029"/>
     </linearGradient>
     <linearGradient id="winget-front" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#E0B97B"/>
       <stop offset="0.55" stop-color="#C8974D"/>
       <stop offset="1" stop-color="#B27D2C"/>
     </linearGradient>
+    <!-- Shadow a tray casts on the one behind it: on the back tray, darkest
+         right at the front tray's top edge, fading upwards. -->
     <linearGradient id="winget-shade" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#4A2E00" stop-opacity="0.55"/>
-      <stop offset="1" stop-color="#4A2E00" stop-opacity="0"/>
+      <stop offset="0" stop-color="#3A2400" stop-opacity="0"/>
+      <stop offset="1" stop-color="#3A2400" stop-opacity="0.6"/>
+    </linearGradient>
+    <!-- Thin light edge along the top of each tray, so it reads as a lip. -->
+    <linearGradient id="winget-lip" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
     </linearGradient>
     <linearGradient id="winget-arrow" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#FFFFFF"/>
       <stop offset="1" stop-color="#EDEDED"/>
     </linearGradient>
+    <clipPath id="winget-back-clip"><rect x="32" y="0" width="192" height="64" rx="16"/></clipPath>
+    <clipPath id="winget-middle-clip"><rect x="16" y="32" width="224" height="64" rx="16"/></clipPath>
+    <clipPath id="winget-front-clip"><rect x="0" y="64" width="256" height="192" rx="18"/></clipPath>
     <filter id="winget-drop" x="-30%" y="-30%" width="160%" height="160%">
       <feGaussianBlur in="SourceAlpha" stdDeviation="3"/>
       <feOffset dy="3"/>
       <feComponentTransfer><feFuncA type="linear" slope="0.35"/></feComponentTransfer>
       <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
-    <clipPath id="winget-middle-clip"><rect x="16" y="32" width="224" height="64" rx="16"/></clipPath>
-    <clipPath id="winget-front-clip"><rect x="0" y="64" width="256" height="192" rx="18"/></clipPath>
   </defs>
+  <!-- Back tray, with the middle tray's shadow along its bottom. -->
   <rect x="32" y="0" width="192" height="64" rx="16" fill="url(#winget-back)"/>
+  <g clip-path="url(#winget-back-clip)">
+    <rect x="32" y="0" width="192" height="6" fill="url(#winget-lip)"/>
+    <rect x="32" y="18" width="192" height="14" fill="url(#winget-shade)"/>
+  </g>
+  <!-- Middle tray, with the front tray's shadow along its bottom. -->
   <rect x="16" y="32" width="224" height="64" rx="16" fill="url(#winget-middle)"/>
-  <rect x="16" y="32" width="224" height="12" fill="url(#winget-shade)" clip-path="url(#winget-middle-clip)"/>
+  <g clip-path="url(#winget-middle-clip)">
+    <rect x="16" y="32" width="224" height="6" fill="url(#winget-lip)"/>
+    <rect x="16" y="50" width="224" height="14" fill="url(#winget-shade)"/>
+  </g>
+  <!-- Front tray. -->
   <rect x="0" y="64" width="256" height="192" rx="18" fill="url(#winget-front)"/>
-  <rect x="0" y="64" width="256" height="12" fill="url(#winget-shade)" clip-path="url(#winget-front-clip)"/>
+  <rect x="0" y="64" width="256" height="6" fill="url(#winget-lip)" clip-path="url(#winget-front-clip)"/>
   <path d="M128 110 V206 M86 166 L128 208 L170 166" fill="none" stroke="url(#winget-arrow)"
         stroke-width="30" stroke-linecap="round" stroke-linejoin="round" filter="url(#winget-drop)"/>
 </svg>
