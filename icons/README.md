@@ -8,6 +8,7 @@ Icons of the package managers and code hosts the bucket and its buttons refer to
 | <img src="scoop.svg" alt="" width="48"> | [`scoop.svg`](scoop.svg) | Scoop, upstream's own SVG, unchanged |
 | <img src="winget.svg" alt="" width="48"> | [`winget.svg`](winget.svg) | WinGet, vector redraw of the raster icon |
 | <img src="chocolatey.svg" alt="" width="48"> | [`chocolatey.svg`](chocolatey.svg) | Chocolatey, vector redraw of the raster logo |
+| <img src="obtainium.svg" alt="" width="48"> | [`obtainium.svg`](obtainium.svg) | Obtainium, upstream's own SVG, unchanged |
 | <img src="obtainx.svg" alt="" width="48"> | [`obtainx.svg`](obtainx.svg) | ObtainX, upstream's own SVG, unchanged (an Android adaptive icon, so most of its canvas is empty) |
 | <img src="gitlab.svg" alt="" width="48"> | [`gitlab.svg`](gitlab.svg) | GitLab, upstream's own SVG, unchanged |
 | <img src="gitgud.svg" alt="" width="48"> | [`gitgud.svg`](gitgud.svg) | GitGud, upstream's favicon with its "$" outlined, see below |
@@ -22,6 +23,7 @@ WinGet and Chocolatey publish no vector icon, only PNG files (256×256 and 100×
 |---|---|
 | [`unigetui.svg`](unigetui.svg) | [`media/assets/devolutions-unigetui-icon.svg`](https://github.com/Devolutions/UniGetUI/blob/dfa1ae93fa313de67725de3b2f458a5d87ee802a/media/assets/devolutions-unigetui-icon.svg) of Devolutions/UniGetUI; the repository is [MIT](sources/LICENSE-UniGetUI.txt) |
 | [`scoop.svg`](scoop.svg) | [`public/logo/scoop.svg`](https://github.com/ScoopInstaller/ScoopInstaller.github.io/blob/1db42c0c70bf64a6384aa21dd858d514511e863c/public/logo/scoop.svg) of ScoopInstaller/ScoopInstaller.github.io; the repository is [MIT](sources/LICENSE-Scoop.txt) |
+| [`obtainium.svg`](obtainium.svg) | [`assets/graphics/icon.svg`](https://github.com/ImranR98/Obtainium/blob/c570dcc/assets/graphics/icon.svg) of ImranR98/Obtainium; the repository is [GPL-3.0](sources/LICENSE-Obtainium.txt) |
 | [`obtainx.svg`](obtainx.svg) | [`assets/graphics/icon.svg`](https://github.com/bikram-agarwal/ObtainX/blob/c40c949/assets/graphics/icon.svg) of bikram-agarwal/ObtainX; the repository is [GPL-3.0](sources/LICENSE-ObtainX.txt) |
 | [`gitlab.svg`](gitlab.svg) | [`app/assets/images/logo.svg`](https://github.com/gitlabhq/gitlabhq/blob/d7b9a61/app/assets/images/logo.svg) of gitlabhq/gitlabhq, GitLab's mirror on GitHub; [MIT](sources/LICENSE-GitLab.txt) |
 | [`gitgud.svg`](gitgud.svg) | [`favicon.svg`](https://about.gitgud.io/favicon.svg?v=2026-12-01) of about.gitgud.io, kept as [`sources/gitgud-favicon.svg`](sources/gitgud-favicon.svg). The original sets the "$" in whatever `monospace` font the viewer has; here it is outlined in DejaVu Sans Mono Bold at the same place and size, so it looks the same everywhere. The rest is unchanged. No license is stated |

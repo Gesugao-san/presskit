@@ -82,11 +82,13 @@ class Badge:
 
 
 BADGES = (
-    Badge(slug="get-it-on-unigetui", logo="unigetui.svg", caption="GET IT ON", name="UniGetUI", scale=0.9),
+    Badge(slug="manage-with-unigetui", logo="unigetui.svg", caption="MANAGE WITH", name="UniGetUI", scale=0.9),
     Badge(slug="install-with-scoop", logo="scoop.svg", caption="INSTALL WITH", name="Scoop", scale=1.02),
     Badge(slug="install-with-winget", logo="winget.svg", caption="INSTALL WITH", name="WinGet", scale=0.95),
     Badge(slug="install-with-chocolatey", logo="chocolatey.svg", caption="INSTALL WITH", name="Chocolatey", scale=1.05),
     Badge(slug="get-it-on-obtainx", logo="obtainx.svg", caption="GET IT ON", name="ObtainX", scale=1.0),
+    Badge(slug="add-to-obtainium", logo="obtainium.svg", caption="ADD TO", name="Obtainium", scale=1.0),
+    Badge(slug="add-to-obtainx", logo="obtainx.svg", caption="ADD TO", name="ObtainX", scale=1.0),
     Badge(slug="get-it-on-gitlab", logo="gitlab.svg", caption="GET IT ON", name="GitLab", scale=1.0),
     Badge(slug="get-it-on-gitgud", logo="gitgud.svg", caption="GET IT ON", name="GitGud", scale=0.9),
 )

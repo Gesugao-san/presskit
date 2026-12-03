@@ -4,8 +4,8 @@
 
 | File | Size | What |
 |---|---|---|
-| [`get-it-on-unigetui.svg`](get-it-on-unigetui.svg) | 665×192 | Black button with the UniGetUI logo |
-| [`get-it-on-unigetui-light.svg`](get-it-on-unigetui-light.svg) | 665×192 | White variant with a black border |
+| [`manage-with-unigetui.svg`](manage-with-unigetui.svg) | 665×192 | Black "Manage with UniGetUI" button |
+| [`manage-with-unigetui-light.svg`](manage-with-unigetui-light.svg) | 665×192 | White variant with a black border |
 | [`install-with-scoop.svg`](install-with-scoop.svg) | 665×192 | Black button with the Scoop logo |
 | [`install-with-scoop-light.svg`](install-with-scoop-light.svg) | 665×192 | White variant with a black border |
 | [`install-with-winget.svg`](install-with-winget.svg) | 665×192 | Black button with the WinGet logo |
@@ -14,6 +14,10 @@
 | [`install-with-chocolatey-light.svg`](install-with-chocolatey-light.svg) | 665×192 | White variant with a black border |
 | [`get-it-on-obtainx.svg`](get-it-on-obtainx.svg) | 665×192 | Black button with the ObtainX logo |
 | [`get-it-on-obtainx-light.svg`](get-it-on-obtainx-light.svg) | 665×192 | White variant with a black border |
+| [`add-to-obtainium.svg`](add-to-obtainium.svg) | 665×192 | Black "Add to Obtainium" button, for following an app's updates there |
+| [`add-to-obtainium-light.svg`](add-to-obtainium-light.svg) | 665×192 | White variant with a black border |
+| [`add-to-obtainx.svg`](add-to-obtainx.svg) | 665×192 | Black "Add to ObtainX" button, same |
+| [`add-to-obtainx-light.svg`](add-to-obtainx-light.svg) | 665×192 | White variant with a black border |
 | [`get-it-on-gitlab.svg`](get-it-on-gitlab.svg) | 665×192 | Black button with the GitLab logo |
 | [`get-it-on-gitlab-light.svg`](get-it-on-gitlab-light.svg) | 665×192 | White variant with a black border |
 | [`get-it-on-gitgud.svg`](get-it-on-gitgud.svg) | 665×192 | Black button with the GitGud logo |
