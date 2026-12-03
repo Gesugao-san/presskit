@@ -10,10 +10,12 @@ Press kit of [gesu](https://github.com/Gesugao-san/scoop-bucket), a personal [Sc
 | [![Install with Scoop](badges/install-with-scoop.svg)](https://github.com/Gesugao-san/scoop-bucket#usage) | [![Install with Scoop](badges/install-with-scoop-light.svg)](https://github.com/Gesugao-san/scoop-bucket#usage) |
 | ![Install with WinGet](badges/install-with-winget.svg) | ![Install with WinGet](badges/install-with-winget-light.svg) |
 | ![Install with Chocolatey](badges/install-with-chocolatey.svg) | ![Install with Chocolatey](badges/install-with-chocolatey-light.svg) |
+| ![Get it on ObtainX](badges/get-it-on-obtainx.svg) | ![Get it on ObtainX](badges/get-it-on-obtainx-light.svg) |
+| ![Get it on GitLab](badges/get-it-on-gitlab.svg) | ![Get it on GitLab](badges/get-it-on-gitlab-light.svg) |
 
-The bucket itself is on Scoop (and so in UniGetUI); the WinGet and Chocolatey buttons are for other projects that publish there, linked to their own package pages (`https://winstall.app/apps/<Id>` or `https://community.chocolatey.org/packages/<id>`, say).
+The bucket itself is on Scoop (and so in UniGetUI); the other buttons are for other projects that publish there, linked to their own package pages (`https://winstall.app/apps/<Id>` or `https://community.chocolatey.org/packages/<id>`, say).
 
-The official Google Play, App Store and Microsoft Store badges are in [`badges/stores/`](badges/stores/README.md), unchanged, as their owners require.
+Badges that stores and code hosts publish themselves (Google Play, App Store, Microsoft Store, F-Droid, Obtainium, Codeberg, and a community one for GitHub) are in [`badges/stores/`](badges/stores/README.md), unchanged. Stores still to add: [`todo.md`](todo.md).
 
 Every button comes as SVG and as a PNG at twice the size. In a README, set the height to keep them small; 56 px sits well next to text:
 
@@ -26,11 +28,11 @@ Details, sources and how to rebuild them: [`badges/`](badges/README.md).
 
 ## Icons
 
-| UniGetUI | Scoop | WinGet | Chocolatey |
-|:---:|:---:|:---:|:---:|
-| <img src="icons/unigetui.svg" alt="UniGetUI" width="96"> | <img src="icons/scoop.svg" alt="Scoop" width="96"> | <img src="icons/winget.svg" alt="WinGet" width="96"> | <img src="icons/chocolatey.svg" alt="Chocolatey" width="96"> |
+| UniGetUI | Scoop | WinGet | Chocolatey | ObtainX | GitLab |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| <img src="icons/unigetui.svg" alt="UniGetUI" width="96"> | <img src="icons/scoop.svg" alt="Scoop" width="96"> | <img src="icons/winget.svg" alt="WinGet" width="96"> | <img src="icons/chocolatey.svg" alt="Chocolatey" width="96"> | <img src="icons/obtainx.svg" alt="ObtainX" width="96"> | <img src="icons/gitlab.svg" alt="GitLab" width="96"> |
 
-The package manager icons the buttons use, as SVG and as PNG at 64 to 512 px. UniGetUI and Scoop are upstream's own SVG files; WinGet and Chocolatey publish only raster icons, so these two are vector redraws. Sources and terms: [`icons/`](icons/README.md).
+The icons the buttons use, as SVG and as PNG at 64 to 512 px. UniGetUI, Scoop, ObtainX and GitLab are upstream's own SVG files; WinGet and Chocolatey publish only raster icons, so these two are vector redraws. Sources and terms: [`icons/`](icons/README.md).
 
 ## Title animations
 
@@ -45,4 +47,4 @@ Scripts and how to rebuild them: [`title/`](title/README.md). For now these are 
 
 Everything made for the bucket (the title animations, the scripts, the layout of the buttons) is dedicated to the public domain under [CC0 1.0](LICENSE).
 
-Not covered by CC0: the package manager icons, including the redraws, and the logos inside the buttons. They stay under their owners' terms and the names and logos belong to their owners; where each comes from is in [`icons/`](icons/README.md). The buttons only say where something can be installed from; this press kit is not affiliated with or endorsed by UniGetUI, Devolutions, Scoop, Microsoft or Chocolatey Software.
+Not covered by CC0: the icons, including the redraws, the logos inside the buttons, and the store badges in [`badges/stores/`](badges/stores/README.md). They stay under their owners' terms and the names and logos belong to their owners; where each comes from is in [`icons/`](icons/README.md). The buttons only say where something can be installed from; this press kit is not affiliated with or endorsed by any of their owners.
