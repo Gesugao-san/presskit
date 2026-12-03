@@ -1,19 +1,21 @@
 # badges
 
-"Get it on" buttons in the style of the app store badges: a rounded plate, the logo of the package manager on the left, a small caption on top and its name below.
+"Get it on" buttons in the style of the app store badges: a rounded plate, the logo of the package manager on the left, a small caption on top and its name below. All of them are the same size, and each logo starts at the same place, so a row or a column of them lines up; the logos are scaled by eye so that they look equally big.
 
 | File | Size | What |
 |---|---|---|
-| [`get-it-on-unigetui.svg`](get-it-on-unigetui.svg) | 575×192 | Black button with the UniGetUI logo |
-| [`get-it-on-unigetui-light.svg`](get-it-on-unigetui-light.svg) | 575×192 | White variant, for dark pages |
-| [`install-with-scoop.svg`](install-with-scoop.svg) | 513×192 | Black button with the Scoop logo |
-| [`install-with-scoop-light.svg`](install-with-scoop-light.svg) | 513×192 | White variant, for dark pages |
-| [`install-with-winget.svg`](install-with-winget.svg) | 524×192 | Black button with the WinGet logo |
-| [`install-with-winget-light.svg`](install-with-winget-light.svg) | 524×192 | White variant, for dark pages |
-| [`install-with-chocolatey.svg`](install-with-chocolatey.svg) | 674×192 | Black button with the Chocolatey logo |
-| [`install-with-chocolatey-light.svg`](install-with-chocolatey-light.svg) | 674×192 | White variant, for dark pages |
+| [`get-it-on-unigetui.svg`](get-it-on-unigetui.svg) | 665×192 | Black button with the UniGetUI logo |
+| [`get-it-on-unigetui-light.svg`](get-it-on-unigetui-light.svg) | 665×192 | White variant with a black border |
+| [`install-with-scoop.svg`](install-with-scoop.svg) | 665×192 | Black button with the Scoop logo |
+| [`install-with-scoop-light.svg`](install-with-scoop-light.svg) | 665×192 | White variant with a black border |
+| [`install-with-winget.svg`](install-with-winget.svg) | 665×192 | Black button with the WinGet logo |
+| [`install-with-winget-light.svg`](install-with-winget-light.svg) | 665×192 | White variant with a black border |
+| [`install-with-chocolatey.svg`](install-with-chocolatey.svg) | 665×192 | Black button with the Chocolatey logo |
+| [`install-with-chocolatey-light.svg`](install-with-chocolatey-light.svg) | 665×192 | White variant with a black border |
 
-Each SVG has a PNG of the same name at twice the size, for places that do not take SVG.
+Each SVG has a PNG of the same name at twice the size (1330×384), for places that do not take SVG.
+
+The official badges of Google Play, the App Store and the Microsoft Store, unchanged, are in [`stores/`](stores/README.md).
 
 The logos are the vector icons from [`icons/`](../icons/README.md), where their sources and terms are listed. The text in the SVG files is vector outlines, not a font, so the buttons look the same on GitHub and everywhere else. The font is [Google Sans](https://github.com/google/fonts/tree/main/ofl/googlesans) (SIL Open Font License), weight 500; it is only turned into outlines, not shipped.
 

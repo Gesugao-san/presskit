@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 """
-Renders the "Get it on" store-style badges of the bucket: a rounded black (or
-white) plate with the logo of a package manager on the left, a small caption
-on top and the manager's name below, laid out like the Google Play badge.
+Renders the "Get it on" store-style badges of the bucket: a rounded plate,
+black or white with a black border, with the logo of a package manager on the
+left, a small caption on top and the manager's name below. Every badge of the
+set is equally wide and starts its logo at the same place, so a row or a
+column of them lines up.
 
 All text is turned into vector outlines, so the SVG looks the same everywhere,
 including GitHub, which shows README images without web fonts. Each badge is
-written as SVG and as a PNG twice the SVG size. Logos come from icons/: an SVG is nested as
-vector, a PNG is embedded as a data URI.
+written as SVG and as a PNG twice the SVG size. Logos come from icons/: an SVG
+is nested as vector, a PNG is embedded as a data URI.
 
 Needs Python 3 with fontTools, plus Playwright with Chromium for the PNG
 renders, and the Google Sans font (variable, SIL Open Font License,
@@ -35,47 +37,55 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT_DIR = ROOT / "badges"
 ICONS = ROOT / "icons"
 
-# Geometry, in SVG px, for a badge 192 px tall: the Google Play badge
-# (2576x763) scaled down 4 times.
+# Geometry, in SVG px, for a badge 192 px tall. Proportions follow the
+# common unified store badges: a plain plate, the logo and the two lines of
+# text side by side, every badge of the set equally wide.
 HEIGHT = 192
-BORDER = 4
-RADIUS = 24
-ICON_BOX = (44, 35, 122)  # x, y, size of the square the logo is fitted into
-TEXT_X = 196
-RIGHT_PAD = 44
-CAPTION = {"baseline": 62, "cap": 30, "weight": 500}
-NAME = {"baseline": 143, "cap": 58, "weight": 500}
+RADIUS = 28
+SIDE_PAD = 52     # least space between the plate's edge and the content
+ICON_SIZE = 112   # square every logo is fitted into, before its optical scale
+GAP = 30          # between the logo and the text
+CAPTION = {"baseline": 72, "cap": 28, "weight": 500}
+NAME = {"baseline": 150, "cap": 56, "weight": 500}
 
 
 @dataclass(frozen=True)
 class Theme:
-    """Colors of one badge variant."""
+    """Colors of one badge variant; `border` is drawn inside the plate."""
     suffix: str
-    border: str
     fill: str
     text: str
+    border: str = ""
+    border_width: float = 0
 
 
 THEMES = (
-    Theme(suffix="", border="#A6A6A6", fill="#000000", text="#FFFFFF"),
-    Theme(suffix="-light", border="#A6A6A6", fill="#FFFFFF", text="#000000"),
+    Theme(suffix="", fill="#000000", text="#FFFFFF"),
+    Theme(suffix="-light", fill="#FFFFFF", text="#000000", border="#000000", border_width=5),
 )
 
 
 @dataclass(frozen=True)
 class Badge:
-    """One badge: output name, logo file, caption and big name."""
+    """
+    One badge: output name, logo file, caption and big name.
+
+    `scale` evens out how big logos look: a full square (UniGetUI) looks
+    bigger than an open shape (the Scoop bowl) of the same size, so each logo
+    gets a factor on ICON_SIZE, judged by eye.
+    """
     slug: str
     logo: str
     caption: str
     name: str
+    scale: float = 1.0
 
 
 BADGES = (
-    Badge(slug="get-it-on-unigetui", logo="unigetui.svg", caption="GET IT ON", name="UniGetUI"),
-    Badge(slug="install-with-scoop", logo="scoop.svg", caption="INSTALL WITH", name="Scoop"),
-    Badge(slug="install-with-winget", logo="winget.svg", caption="INSTALL WITH", name="WinGet"),
-    Badge(slug="install-with-chocolatey", logo="chocolatey.svg", caption="INSTALL WITH", name="Chocolatey"),
+    Badge(slug="get-it-on-unigetui", logo="unigetui.svg", caption="GET IT ON", name="UniGetUI", scale=0.9),
+    Badge(slug="install-with-scoop", logo="scoop.svg", caption="INSTALL WITH", name="Scoop", scale=1.02),
+    Badge(slug="install-with-winget", logo="winget.svg", caption="INSTALL WITH", name="WinGet", scale=0.95),
+    Badge(slug="install-with-chocolatey", logo="chocolatey.svg", caption="INSTALL WITH", name="Chocolatey", scale=1.05),
 )
 
 
@@ -151,37 +161,62 @@ def embed_raster(png: bytes, box: tuple[float, float, float]) -> str:
             f'preserveAspectRatio="xMidYMid meet" href="data:image/png;base64,{data}"/>')
 
 
-def logo_markup(badge: Badge) -> str:
-    """The logo of `badge`, nested as vector when it is an SVG, else embedded as a PNG."""
+def logo_markup(badge: Badge, icon_x: float) -> str:
+    """
+    The logo of `badge`, centered in the ICON_SIZE square at `icon_x` and
+    scaled by its optical factor; nested as vector when it is an SVG, else
+    embedded as a PNG.
+    """
+    size = ICON_SIZE * badge.scale
+    box = (icon_x + (ICON_SIZE - size) / 2, (HEIGHT - size) / 2, size)
     source = ICONS / badge.logo
     if source.suffix.lower() == ".png":
-        return embed_raster(source.read_bytes(), ICON_BOX)
-    return embed_logo(source.read_text(encoding="utf-8"), f"{badge.slug}-", ICON_BOX)
+        return embed_raster(source.read_bytes(), box)
+    return embed_logo(source.read_text(encoding="utf-8"), f"{badge.slug}-", box)
 
 
-def badge_svg(badge: Badge, theme: Theme, caption_font: Outliner, name_font: Outliner) -> tuple[str, int]:
-    """Builds the SVG of one badge and returns it with its width."""
-    caption_path, _ = caption_font.path(badge.caption, TEXT_X, CAPTION["baseline"], CAPTION["cap"])
-    name_path, _ = name_font.path(badge.name, TEXT_X, NAME["baseline"], NAME["cap"])
-    text_right = max(caption_font.ink_right(badge.caption, CAPTION["cap"]),
-                     name_font.ink_right(badge.name, NAME["cap"]))
-    width = round(TEXT_X + text_right + RIGHT_PAD)
-    logo = logo_markup(badge)
+def text_width(badge: Badge, caption_font: Outliner, name_font: Outliner) -> float:
+    """Width of the ink of the two text lines of `badge`."""
+    return max(caption_font.ink_right(badge.caption, CAPTION["cap"]),
+               name_font.ink_right(badge.name, NAME["cap"]))
+
+
+def group_width(badge: Badge, caption_font: Outliner, name_font: Outliner) -> float:
+    """Width of the logo, the gap and the text of `badge` together."""
+    return ICON_SIZE + GAP + text_width(badge, caption_font, name_font)
+
+
+def plate(theme: Theme, width: int) -> str:
+    """The rounded plate, with its border inside the edge when the theme has one."""
+    if not theme.border_width:
+        return f'<rect width="{width}" height="{HEIGHT}" rx="{RADIUS}" fill="{theme.fill}"/>'
+    half = theme.border_width / 2
+    return (f'<rect x="{half}" y="{half}" width="{width - theme.border_width}" '
+            f'height="{HEIGHT - theme.border_width}" rx="{RADIUS - half}" fill="{theme.fill}" '
+            f'stroke="{theme.border}" stroke-width="{theme.border_width}"/>')
+
+
+def badge_svg(badge: Badge, theme: Theme, width: int, caption_font: Outliner, name_font: Outliner) -> str:
+    """
+    Builds the SVG of one badge, `width` wide. The logo always starts at
+    SIDE_PAD, so logos and text line up in a column of badges; shorter text
+    leaves more room on the right.
+    """
+    icon_x = SIDE_PAD
+    text_x = icon_x + ICON_SIZE + GAP
+    caption_path, _ = caption_font.path(badge.caption, text_x, CAPTION["baseline"], CAPTION["cap"])
+    name_path, _ = name_font.path(badge.name, text_x, NAME["baseline"], NAME["cap"])
     label = f"{badge.caption.capitalize()} {badge.name}"
-    inner = RADIUS - BORDER
-    svg = (
+    return (
         f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" '
         f'width="{width}" height="{HEIGHT}" viewBox="0 0 {width} {HEIGHT}" role="img" aria-label="{label}">\n'
         f"  <title>{label}</title>\n"
-        f'  <rect width="{width}" height="{HEIGHT}" rx="{RADIUS}" fill="{theme.border}"/>\n'
-        f'  <rect x="{BORDER}" y="{BORDER}" width="{width - 2 * BORDER}" height="{HEIGHT - 2 * BORDER}" '
-        f'rx="{inner}" fill="{theme.fill}"/>\n'
-        f"  {logo}\n"
+        f"  {plate(theme, width)}\n"
+        f"  {logo_markup(badge, icon_x)}\n"
         f'  <path fill="{theme.text}" d="{caption_path}"/>\n'
         f'  <path fill="{theme.text}" d="{name_path}"/>\n'
         f"</svg>\n"
     )
-    return svg, width
 
 
 async def render_pngs(jobs: list[tuple[Path, int]]) -> None:
@@ -209,10 +244,12 @@ def main() -> None:
 
     caption_font = Outliner(args.font, CAPTION["weight"])
     name_font = Outliner(args.font, NAME["weight"])
+    # Every badge is as wide as the widest needs to be, so a row of them lines up.
+    width = round(max(group_width(b, caption_font, name_font) for b in BADGES) + 2 * SIDE_PAD)
     jobs = []
     for badge in BADGES:
         for theme in THEMES:
-            svg, width = badge_svg(badge, theme, caption_font, name_font)
+            svg = badge_svg(badge, theme, width, caption_font, name_font)
             out = OUT_DIR / f"{badge.slug}{theme.suffix}.svg"
             out.write_text(svg, encoding="utf-8")
             jobs.append((out, width))
