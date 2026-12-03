@@ -26,6 +26,7 @@ To decide and check first:
 - Where to host: the bucket's `docs/` (publishes the docs as a site too), a `gh-pages` branch, or this repository.
 - Which UniGetUI release first understands `unigetui://package` links: try `unigetui://package?manager=scoop&source=gesu&id=NBT-Studio` with Win+R before building anything.
 - The link finds the package only once the bucket is added in UniGetUI; the fallback text has to say so.
+- Ready-made redirector to look at: [intradeus/http-protocol-redirector](https://github.com/intradeus/http-protocol-redirector).
 - Bonus: a clickable "Manage with UniGetUI" button on each package page, maybe also a direct download link like ddl.
 
 [Back to the main README](README.md)
