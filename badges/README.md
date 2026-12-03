@@ -16,6 +16,8 @@
 | [`get-it-on-obtainx-light.svg`](get-it-on-obtainx-light.svg) | 665×192 | White variant with a black border |
 | [`get-it-on-gitlab.svg`](get-it-on-gitlab.svg) | 665×192 | Black button with the GitLab logo |
 | [`get-it-on-gitlab-light.svg`](get-it-on-gitlab-light.svg) | 665×192 | White variant with a black border |
+| [`get-it-on-gitgud.svg`](get-it-on-gitgud.svg) | 665×192 | Black button with the GitGud logo |
+| [`get-it-on-gitgud-light.svg`](get-it-on-gitgud-light.svg) | 665×192 | White variant with a black border |
 
 Each SVG has a PNG of the same name at twice the size (1330×384), for places that do not take SVG.
 

@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="665" height="192" viewBox="0 0 665 192" role="img" aria-label="Install with WinGet">
   <title>Install with WinGet</title>
   <rect x="2.5" y="2.5" width="660" height="187" rx="25.5" fill="#FFFFFF" stroke="#000000" stroke-width="5"/>
-  <svg x="54.800000000000004" y="42.800000000000004" width="106.39999999999999" height="106.39999999999999" viewBox="0.000 0.000 256.000 256.000" preserveAspectRatio="xMidYMid meet"><title>WinGet</title>
+  <svg x="54.800000000000004" y="42.800000000000004" width="106.39999999999999" height="106.39999999999999" viewBox="0.000 0.000 256.000 256.000" preserveAspectRatio="xMidYMid meet" overflow="visible"><title>WinGet</title>
   
   <defs>
     <linearGradient id="install-with-winget-winget-back" x1="0" y1="0" x2="0" y2="1">

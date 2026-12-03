@@ -88,6 +88,7 @@ BADGES = (
     Badge(slug="install-with-chocolatey", logo="chocolatey.svg", caption="INSTALL WITH", name="Chocolatey", scale=1.05),
     Badge(slug="get-it-on-obtainx", logo="obtainx.svg", caption="GET IT ON", name="ObtainX", scale=1.0),
     Badge(slug="get-it-on-gitlab", logo="gitlab.svg", caption="GET IT ON", name="GitLab", scale=1.0),
+    Badge(slug="get-it-on-gitgud", logo="gitgud.svg", caption="GET IT ON", name="GitGud", scale=0.9),
 )
 
 
@@ -140,6 +141,8 @@ def ink_view_boxes(sources: list[Path]) -> dict[Path, str]:
     Many icons keep empty margins inside their own viewBox (an Android
     adaptive icon keeps two thirds of its canvas empty), so fitting the
     viewBox would make them look small. Chromium measures the drawn area.
+    The measure leaves out strokes, so the nested logo may overflow its box
+    rather than lose the outer half of an outline.
     """
     from playwright.sync_api import sync_playwright
 
@@ -178,7 +181,7 @@ def embed_logo(svg_text: str, prefix: str, box: tuple[float, float, float], view
     body = re.sub(r"\.(st\d+)\b", rf".{prefix}\1", body)
     x, y, size = box
     return (f'<svg x="{x}" y="{y}" width="{size}" height="{size}" viewBox="{view_box or own_view_box.group(1)}" '
-            f'preserveAspectRatio="xMidYMid meet">{body.strip()}</svg>')
+            f'preserveAspectRatio="xMidYMid meet" overflow="visible">{body.strip()}</svg>')
 
 
 def embed_raster(png: bytes, box: tuple[float, float, float]) -> str:

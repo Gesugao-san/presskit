@@ -21,7 +21,7 @@ Badges of app stores and code hosts that publish their own, downloaded on 3 Dece
 | <img src="codeberg-white-on-black.svg" alt="Get it on Codeberg" height="48"> | [`codeberg-white-on-black.svg`](codeberg-white-on-black.svg) | [`get-it-on-white-on-black.svg`](https://codeberg.org/Codeberg/GetItOnCodeberg/src/commit/1cb9d4e/get-it-on-white-on-black.svg), same |
 | <img src="github.svg" alt="Get it on GitHub" height="56"> | [`github.svg`](github.svg), [`github.png`](github.png) | [Kunzisoft/Github-badge](https://github.com/Kunzisoft/Github-badge/tree/ac55e31), a community badge in the style of F-Droid's; GitHub has no official one |
 
-For ObtainX and GitLab, which publish no badge, there are buttons in our style in [`badges/`](../README.md).
+For ObtainX, GitLab and GitGud, which publish no badge, there are buttons in our style in [`badges/`](../README.md).
 
 These are not redrawn in the style of the buttons in [`badges/`](../README.md) on purpose. Google, Apple and Microsoft each allow their badge only as they publish it: unchanged, as the link to the app's own page in their store, and never with their logo taken out and used on its own. The unified look of third-party sets of these badges breaks those rules, so a README that wants to show them should use the files here. None of them is covered by this repository's CC0; they stay under their owners' terms:
 
