@@ -10,7 +10,6 @@ Press kit of [gesu](https://github.com/Gesugao-san/scoop-bucket), a personal [Sc
 | [![Install with Scoop](badges/install-with-scoop.svg)](https://github.com/Gesugao-san/scoop-bucket#usage) | [![Install with Scoop](badges/install-with-scoop-light.svg)](https://github.com/Gesugao-san/scoop-bucket#usage) |
 | ![Install with WinGet](badges/install-with-winget.svg) | ![Install with WinGet](badges/install-with-winget-light.svg) |
 | ![Install with Chocolatey](badges/install-with-chocolatey.svg) | ![Install with Chocolatey](badges/install-with-chocolatey-light.svg) |
-| ![Get it on ObtainX](badges/get-it-on-obtainx.svg) | ![Get it on ObtainX](badges/get-it-on-obtainx-light.svg) |
 | ![Add to Obtainium](badges/add-to-obtainium.svg) | ![Add to Obtainium](badges/add-to-obtainium-light.svg) |
 | ![Add to ObtainX](badges/add-to-obtainx.svg) | ![Add to ObtainX](badges/add-to-obtainx-light.svg) |
 | ![Get it on GitLab](badges/get-it-on-gitlab.svg) | ![Get it on GitLab](badges/get-it-on-gitlab-light.svg) |
