@@ -1,6 +1,6 @@
 <h1 align="center"><img src="title/title.gif" alt="presskit"></h1>
 
-Press kit of [gesu](https://github.com/Gesugao-san/scoop-bucket), a personal [Scoop](https://scoop.sh) bucket: title animations, "Get it on" buttons and the scripts that make them. Take anything you need to write about the bucket or to link to it.
+Press kit of [gesu](https://github.com/Gesugao-san/scoop-bucket), a personal [Scoop](https://scoop.sh) bucket: title animations, "Get it on" buttons, package manager icons and the scripts that make them. Take anything you need to write about the bucket or to link to it.
 
 ## Buttons
 
@@ -22,6 +22,14 @@ Every button comes as SVG and as a PNG at twice the size. In a README, set the h
 
 Details, sources and how to rebuild them: [`badges/`](badges/README.md).
 
+## Icons
+
+| UniGetUI | Scoop | WinGet | Chocolatey |
+|:---:|:---:|:---:|:---:|
+| <img src="icons/unigetui.svg" alt="UniGetUI" width="96"> | <img src="icons/scoop.svg" alt="Scoop" width="96"> | <img src="icons/winget.svg" alt="WinGet" width="96"> | <img src="icons/chocolatey.svg" alt="Chocolatey" width="96"> |
+
+The package manager icons the buttons use, as SVG and as PNG at 64 to 512 px. UniGetUI and Scoop are upstream's own SVG files; WinGet and Chocolatey publish only raster icons, so these two are vector redraws. Sources and terms: [`icons/`](icons/README.md).
+
 ## Title animations
 
 | File | What |
@@ -35,4 +43,4 @@ Scripts and how to rebuild them: [`title/`](title/README.md). For now these are 
 
 Everything made for the bucket (the title animations, the scripts, the layout of the buttons) is dedicated to the public domain under [CC0 1.0](LICENSE).
 
-Not covered by CC0: the logos inside the buttons. They stay under their owners' terms and the names and logos belong to their owners; where each comes from is in [`badges/`](badges/README.md#sources). The buttons only say where something can be installed from; this press kit is not affiliated with or endorsed by UniGetUI, Devolutions, Scoop, Microsoft or Chocolatey Software.
+Not covered by CC0: the package manager icons, including the redraws, and the logos inside the buttons. They stay under their owners' terms and the names and logos belong to their owners; where each comes from is in [`icons/`](icons/README.md). The buttons only say where something can be installed from; this press kit is not affiliated with or endorsed by UniGetUI, Devolutions, Scoop, Microsoft or Chocolatey Software.

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Chocolatey">
+  <title>Chocolatey</title>
+  <!-- Vector redraw of the Chocolatey logo from chocolatey/choco (docs/logo); see its Logo Use Policy. -->
+  <!-- Wrapper, with zigzag torn ends on the left and the bottom right. -->
+  <path fill="#7CB3E6" d="M12 22 L40 30 L76 30 L215 30 L215 157 L237 178 L227 197 L245 232 L215 222 L40 222
+                          L12 232 L26 200 L12 175 L26 150 L12 125 L26 102 L12 77 L26 64 Z"/>
+  <!-- Bevels of the bar under the wrapper. -->
+  <path fill="#96C5F0" d="M40 30 L54 40 L54 212 L40 222 Z"/>
+  <path fill="#6A9BD3" d="M40 222 L54 212 L201 212 L215 222 Z"/>
+  <path fill="#6A9BD3" d="M215 157 L201 150 L201 212 L215 222 Z"/>
+  <!-- Chocolate where the wrapper is torn open. -->
+  <path fill="#964500" d="M76 30 L215 30 L215 157 L201 150 L186 59 L153 64 L134 42 L104 52 Z"/>
+  <path fill="#A3561C" d="M76 30 L215 30 L201 40 L95 40 Z"/>
+  <path fill="#7F3C07" d="M215 30 L215 157 L201 150 L201 40 Z"/>
+  <!-- "C:" in brush script. -->
+  <g fill="#964500">
+    <path d="M146 92 C144 80 132 74 118 78 C92 86 68 112 68 140 C68 160 82 170 100 168
+             C122 166 142 148 154 126 C155 122 151 121 149 124 C138 140 120 152 106 150
+             C94 148 90 138 92 126 C95 108 108 92 120 92 C130 92 132 98 130 106
+             C128 112 124 116 126 120 C128 124 134 122 138 118 C144 112 147 102 146 92 Z"/>
+    <ellipse cx="177" cy="106" rx="12.5" ry="9.5" transform="rotate(-22 177 106)"/>
+    <ellipse cx="173" cy="137" rx="12.5" ry="9.5" transform="rotate(-22 173 137)"/>
+  </g>
+</svg>

@@ -6,8 +6,8 @@ on top and the manager's name below, laid out like the Google Play badge.
 
 All text is turned into vector outlines, so the SVG looks the same everywhere,
 including GitHub, which shows README images without web fonts. Each badge is
-written as SVG and as a PNG twice the SVG size. Logos come from badges/sources/: an SVG is
-nested as vector, a PNG (where upstream publishes no vector logo) is embedded.
+written as SVG and as a PNG twice the SVG size. Logos come from icons/: an SVG is nested as
+vector, a PNG is embedded as a data URI.
 
 Needs Python 3 with fontTools, plus Playwright with Chromium for the PNG
 renders, and the Google Sans font (variable, SIL Open Font License,
@@ -33,7 +33,7 @@ from fontTools.varLib.instancer import instantiateVariableFont
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT_DIR = ROOT / "badges"
-SOURCES = OUT_DIR / "sources"
+ICONS = ROOT / "icons"
 
 # Geometry, in SVG px, for a badge 192 px tall: the Google Play badge
 # (2576x763) scaled down 4 times.
@@ -74,8 +74,8 @@ class Badge:
 BADGES = (
     Badge(slug="get-it-on-unigetui", logo="unigetui.svg", caption="GET IT ON", name="UniGetUI"),
     Badge(slug="install-with-scoop", logo="scoop.svg", caption="INSTALL WITH", name="Scoop"),
-    Badge(slug="install-with-winget", logo="winget.png", caption="INSTALL WITH", name="WinGet"),
-    Badge(slug="install-with-chocolatey", logo="chocolatey.png", caption="INSTALL WITH", name="Chocolatey"),
+    Badge(slug="install-with-winget", logo="winget.svg", caption="INSTALL WITH", name="WinGet"),
+    Badge(slug="install-with-chocolatey", logo="chocolatey.svg", caption="INSTALL WITH", name="Chocolatey"),
 )
 
 
@@ -153,7 +153,7 @@ def embed_raster(png: bytes, box: tuple[float, float, float]) -> str:
 
 def logo_markup(badge: Badge) -> str:
     """The logo of `badge`, nested as vector when it is an SVG, else embedded as a PNG."""
-    source = SOURCES / badge.logo
+    source = ICONS / badge.logo
     if source.suffix.lower() == ".png":
         return embed_raster(source.read_bytes(), ICON_BOX)
     return embed_logo(source.read_text(encoding="utf-8"), f"{badge.slug}-", ICON_BOX)
