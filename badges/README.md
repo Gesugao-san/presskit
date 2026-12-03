@@ -19,7 +19,7 @@
 
 Each SVG has a PNG of the same name at twice the size (1330×384), for places that do not take SVG.
 
-Badges that stores and code hosts publish themselves (Google Play, App Store, Microsoft Store, F-Droid, IzzyOnDroid, Accrescent, Flathub, Obtainium, Codeberg, and a community one for GitHub) are in [`stores/`](stores/README.md), unchanged.
+Badges that stores and code hosts publish themselves (Google Play, App Store, Microsoft Store, Amazon Appstore, F-Droid, IzzyOnDroid, Accrescent, Flathub, Obtainium, Codeberg, and a community one for GitHub) are in [`stores/`](stores/README.md), unchanged.
 
 The logos are the vector icons from [`icons/`](../icons/README.md), where their sources and terms are listed. The text in the SVG files is vector outlines, not a font, so the buttons look the same on GitHub and everywhere else. The font is [Google Sans](https://github.com/google/fonts/tree/main/ofl/googlesans) (SIL Open Font License), weight 500; it is only turned into outlines, not shipped.
 

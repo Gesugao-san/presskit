@@ -15,7 +15,7 @@ Press kit of [gesu](https://github.com/Gesugao-san/scoop-bucket), a personal [Sc
 
 The bucket itself is on Scoop (and so in UniGetUI); the other buttons are for other projects that publish there, linked to their own package pages (`https://winstall.app/apps/<Id>` or `https://community.chocolatey.org/packages/<id>`, say).
 
-Badges that stores and code hosts publish themselves (Google Play, App Store, Microsoft Store, F-Droid, IzzyOnDroid, Accrescent, Flathub, Obtainium, Codeberg, and a community one for GitHub) are in [`badges/stores/`](badges/stores/README.md), unchanged. Stores still to add: [`todo.md`](todo.md).
+Badges that stores and code hosts publish themselves (Google Play, App Store, Microsoft Store, Amazon Appstore, F-Droid, IzzyOnDroid, Accrescent, Flathub, Obtainium, Codeberg, and a community one for GitHub) are in [`badges/stores/`](badges/stores/README.md), unchanged. Stores still to add: [`todo.md`](todo.md).
 
 Every button comes as SVG and as a PNG at twice the size. In a README, set the height to keep them small; 56 px sits well next to text:
 
