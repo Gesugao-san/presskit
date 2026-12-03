@@ -10,6 +10,7 @@ Icons of the package managers and code hosts the bucket and its buttons refer to
 | <img src="chocolatey.svg" alt="" width="48"> | [`chocolatey.svg`](chocolatey.svg) | Chocolatey, vector redraw of the raster logo |
 | <img src="obtainx.svg" alt="" width="48"> | [`obtainx.svg`](obtainx.svg) | ObtainX, upstream's own SVG, unchanged (an Android adaptive icon, so most of its canvas is empty) |
 | <img src="gitlab.svg" alt="" width="48"> | [`gitlab.svg`](gitlab.svg) | GitLab, upstream's own SVG, unchanged |
+| <img src="gitgud.svg" alt="" width="48"> | [`gitgud.svg`](gitgud.svg) | GitGud, upstream's favicon with its "$" outlined, see below |
 
 [`png/`](png/) has each of them at 64, 128, 256 and 512 px, on a transparent background.
 
@@ -23,6 +24,7 @@ WinGet and Chocolatey publish no vector icon, only PNG files (256×256 and 100×
 | [`scoop.svg`](scoop.svg) | [`public/logo/scoop.svg`](https://github.com/ScoopInstaller/ScoopInstaller.github.io/blob/1db42c0c70bf64a6384aa21dd858d514511e863c/public/logo/scoop.svg) of ScoopInstaller/ScoopInstaller.github.io; the repository is [MIT](sources/LICENSE-Scoop.txt) |
 | [`obtainx.svg`](obtainx.svg) | [`assets/graphics/icon.svg`](https://github.com/bikram-agarwal/ObtainX/blob/c40c949/assets/graphics/icon.svg) of bikram-agarwal/ObtainX; the repository is [GPL-3.0](sources/LICENSE-ObtainX.txt) |
 | [`gitlab.svg`](gitlab.svg) | [`app/assets/images/logo.svg`](https://github.com/gitlabhq/gitlabhq/blob/d7b9a61/app/assets/images/logo.svg) of gitlabhq/gitlabhq, GitLab's mirror on GitHub; [MIT](sources/LICENSE-GitLab.txt) |
+| [`gitgud.svg`](gitgud.svg) | [`favicon.svg`](https://about.gitgud.io/favicon.svg?v=2026-12-01) of about.gitgud.io, kept as [`sources/gitgud-favicon.svg`](sources/gitgud-favicon.svg). The original sets the "$" in whatever `monospace` font the viewer has; here it is outlined in DejaVu Sans Mono Bold at the same place and size, so it looks the same everywhere. The rest is unchanged. No license is stated |
 | [`sources/winget.png`](sources/winget.png) | [`.github/images/WindowsPackageManager_Assets/ICO/PNG/_256.png`](https://github.com/microsoft/winget-cli/blob/05e9d6984607c27b283ba5972d361534d493e1ac/.github/images/WindowsPackageManager_Assets/ICO/PNG/_256.png) of microsoft/winget-cli; the repository is [MIT](sources/LICENSE-WinGet.txt) |
 | [`sources/chocolatey.png`](sources/chocolatey.png) | The Chocolatey logo at 256×256, as UniGetUI ships it in [`choco_color.png`](https://github.com/Devolutions/UniGetUI/blob/dfa1ae93fa313de67725de3b2f458a5d87ee802a/src/SharedAssets/Assets/Images/choco_color.png); Chocolatey's own copy, [`docs/logo/chocolateyicon.png`](https://github.com/chocolatey/choco/blob/2fa8bd4ff4e8af1420e3659f53a24a3019b2d0a0/docs/logo/chocolateyicon.png), is only 100×100. Governed by Chocolatey's [Logo Use Policy](sources/Chocolatey-LogoUsePolicy.md), not by a code license |
 

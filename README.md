@@ -12,6 +12,7 @@ Press kit of [gesu](https://github.com/Gesugao-san/scoop-bucket), a personal [Sc
 | ![Install with Chocolatey](badges/install-with-chocolatey.svg) | ![Install with Chocolatey](badges/install-with-chocolatey-light.svg) |
 | ![Get it on ObtainX](badges/get-it-on-obtainx.svg) | ![Get it on ObtainX](badges/get-it-on-obtainx-light.svg) |
 | ![Get it on GitLab](badges/get-it-on-gitlab.svg) | ![Get it on GitLab](badges/get-it-on-gitlab-light.svg) |
+| ![Get it on GitGud](badges/get-it-on-gitgud.svg) | ![Get it on GitGud](badges/get-it-on-gitgud-light.svg) |
 
 The bucket itself is on Scoop (and so in UniGetUI); the other buttons are for other projects that publish there, linked to their own package pages (`https://winstall.app/apps/<Id>` or `https://community.chocolatey.org/packages/<id>`, say).
 
@@ -28,11 +29,11 @@ Details, sources and how to rebuild them: [`badges/`](badges/README.md).
 
 ## Icons
 
-| UniGetUI | Scoop | WinGet | Chocolatey | ObtainX | GitLab |
-|:---:|:---:|:---:|:---:|:---:|:---:|
-| <img src="icons/unigetui.svg" alt="UniGetUI" width="96"> | <img src="icons/scoop.svg" alt="Scoop" width="96"> | <img src="icons/winget.svg" alt="WinGet" width="96"> | <img src="icons/chocolatey.svg" alt="Chocolatey" width="96"> | <img src="icons/obtainx.svg" alt="ObtainX" width="96"> | <img src="icons/gitlab.svg" alt="GitLab" width="96"> |
+| UniGetUI | Scoop | WinGet | Chocolatey | ObtainX | GitLab | GitGud |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| <img src="icons/unigetui.svg" alt="UniGetUI" width="96"> | <img src="icons/scoop.svg" alt="Scoop" width="96"> | <img src="icons/winget.svg" alt="WinGet" width="96"> | <img src="icons/chocolatey.svg" alt="Chocolatey" width="96"> | <img src="icons/obtainx.svg" alt="ObtainX" width="96"> | <img src="icons/gitlab.svg" alt="GitLab" width="96"> | <img src="icons/gitgud.svg" alt="GitGud" width="96"> |
 
-The icons the buttons use, as SVG and as PNG at 64 to 512 px. UniGetUI, Scoop, ObtainX and GitLab are upstream's own SVG files; WinGet and Chocolatey publish only raster icons, so these two are vector redraws. Sources and terms: [`icons/`](icons/README.md).
+The icons the buttons use, as SVG and as PNG at 64 to 512 px. UniGetUI, Scoop, ObtainX, GitLab and GitGud are upstream's own SVG files (GitGud's with its "$" outlined); WinGet and Chocolatey publish only raster icons, so these two are vector redraws. Sources and terms: [`icons/`](icons/README.md).
 
 ## Title animations
 
