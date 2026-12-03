@@ -176,6 +176,11 @@ def embed_logo(svg_text: str, prefix: str, box: tuple[float, float, float], view
     if not match or not own_view_box:
         sys.exit(f"Not an SVG with a viewBox: {prefix}")
     body = re.sub(r"<\?xml[^>]*\?>|<!--.*?-->", "", match.group(1), flags=re.S)
+    # Editor metadata (Inkscape, Sodipodi) uses namespaces declared on the
+    # logo's own root, which is dropped here; left in, it makes the badge
+    # invalid XML, and GitHub shows its alt text instead of the image.
+    body = re.sub(r"<sodipodi:namedview\b[^>]*?(/>|>.*?</sodipodi:namedview>)", "", body, flags=re.S)
+    body = re.sub(r'\s(?:inkscape|sodipodi):[\w-]+="[^"]*"', "", body)
     body = re.sub(r'\bid="([^"]+)"', rf'id="{prefix}\1"', body)
     body = re.sub(r"url\(#([^)]+)\)", rf"url(#{prefix}\1)", body)
     body = re.sub(r'href="#([^"]+)"', rf'href="#{prefix}\1"', body)
