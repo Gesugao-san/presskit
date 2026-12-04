@@ -72,13 +72,17 @@ class Badge:
 
     `scale` evens out how big logos look: a full square (UniGetUI) looks
     bigger than an open shape (the Scoop bowl) of the same size, so each logo
-    gets a factor on ICON_SIZE, judged by eye.
+    gets a factor on ICON_SIZE, judged by eye. `mono` marks a logo drawn in
+    one unspecified color (the GitHub mark), which would vanish on the black
+    button; it takes the color of the text instead.
     """
     slug: str
     logo: str
     caption: str
     name: str
     scale: float = 1.0
+    mono: bool = False  # a one-color logo, painted in the theme's text color
+    dark_logo: str = ""  # upstream's own variant for dark backgrounds, if any
 
 
 BADGES = (
@@ -91,6 +95,10 @@ BADGES = (
     Badge(slug="add-to-obtainx", logo="obtainx.svg", caption="ADD TO", name="ObtainX", scale=1.0),
     Badge(slug="get-it-on-gitlab", logo="gitlab.svg", caption="GET IT ON", name="GitLab", scale=1.0),
     Badge(slug="get-it-on-gitgud", logo="gitgud.svg", caption="GET IT ON", name="GitGud", scale=0.9),
+    Badge(slug="clone-it-from-gitlab", logo="gitlab.svg", caption="CLONE IT FROM", name="GitLab", scale=1.0),
+    Badge(slug="clone-it-from-gitgud", logo="gitgud.svg", caption="CLONE IT FROM", name="GitGud", scale=0.9),
+    Badge(slug="clone-it-from-github", logo="github.svg", caption="CLONE IT FROM", name="GitHub", scale=0.95, mono=True),
+    Badge(slug="clone-it-from-codeberg", logo="codeberg.svg", caption="CLONE IT FROM", name="Codeberg", scale=1.0, dark_logo="codeberg-white.svg"),
 )
 
 
@@ -199,7 +207,7 @@ def embed_raster(png: bytes, box: tuple[float, float, float]) -> str:
             f'preserveAspectRatio="xMidYMid meet" href="data:image/png;base64,{data}"/>')
 
 
-def logo_markup(badge: Badge, icon_x: float, view_boxes: dict[Path, str]) -> str:
+def logo_markup(badge: Badge, theme: Theme, icon_x: float, view_boxes: dict[Path, str]) -> str:
     """
     The logo of `badge`, centered in the ICON_SIZE square at `icon_x` and
     scaled by its optical factor and fitted by its drawn area; nested as vector when it is an SVG, else
@@ -207,10 +215,14 @@ def logo_markup(badge: Badge, icon_x: float, view_boxes: dict[Path, str]) -> str
     """
     size = ICON_SIZE * badge.scale
     box = (icon_x + (ICON_SIZE - size) / 2, (HEIGHT - size) / 2, size)
-    source = ICONS / badge.logo
+    # The dark theme (no suffix) uses upstream's dark-background variant when there is one.
+    source = ICONS / (badge.dark_logo if badge.dark_logo and not theme.suffix else badge.logo)
     if source.suffix.lower() == ".png":
         return embed_raster(source.read_bytes(), box)
-    return embed_logo(source.read_text(encoding="utf-8"), f"{badge.slug}-", box, view_boxes.get(source, ""))
+    markup = embed_logo(source.read_text(encoding="utf-8"), f"{badge.slug}-", box, view_boxes.get(source, ""))
+    if badge.mono:
+        markup = markup.replace("<svg ", f'<svg fill="{theme.text}" ', 1)
+    return markup
 
 
 def text_width(badge: Badge, caption_font: Outliner, name_font: Outliner) -> float:
@@ -251,7 +263,7 @@ def badge_svg(badge: Badge, theme: Theme, width: int, caption_font: Outliner, na
         f'width="{width}" height="{HEIGHT}" viewBox="0 0 {width} {HEIGHT}" role="img" aria-label="{label}">\n'
         f"  <title>{label}</title>\n"
         f"  {plate(theme, width)}\n"
-        f"  {logo_markup(badge, icon_x, view_boxes)}\n"
+        f"  {logo_markup(badge, theme, icon_x, view_boxes)}\n"
         f'  <path fill="{theme.text}" d="{caption_path}"/>\n'
         f'  <path fill="{theme.text}" d="{name_path}"/>\n'
         f"</svg>\n"
@@ -283,7 +295,8 @@ def main() -> None:
 
     caption_font = Outliner(args.font, CAPTION["weight"])
     name_font = Outliner(args.font, NAME["weight"])
-    view_boxes = ink_view_boxes(sorted({ICONS / b.logo for b in BADGES if b.logo.endswith(".svg")}))
+    view_boxes = ink_view_boxes(sorted({ICONS / name for b in BADGES for name in (b.logo, b.dark_logo)
+                                        if name.endswith(".svg")}))
     # Every badge is as wide as the widest needs to be, so a row of them lines up.
     width = round(max(group_width(b, caption_font, name_font) for b in BADGES) + 2 * SIDE_PAD)
     jobs = []

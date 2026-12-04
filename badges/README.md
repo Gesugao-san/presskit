@@ -1,6 +1,6 @@
 # badges
 
-"Get it on" buttons in the style of the app store badges: a rounded plate, the logo of the package manager on the left, a small caption on top and its name below. All of them are the same size, and each logo starts at the same place, so a row or a column of them lines up; each logo is fitted by what it actually draws, not by its canvas (many icons keep empty margins), and then scaled by eye so that they look equally big.
+"Get it on" buttons in the style of the app store badges: a rounded plate, the logo of the package manager on the left, a small caption on top and its name below. All of them are the same size, and each logo starts at the same place, so a row or a column of them lines up; "Get it on" suits a link to releases, "Clone it from" a link to the source. The GitHub mark has no color of its own, so it takes the color of the text; Codeberg's dark button uses Codeberg's own white logo. Each logo is fitted by what it actually draws, not by its canvas (many icons keep empty margins), and then scaled by eye so that they look equally big.
 
 | File | Size | What |
 |---|---|---|
@@ -22,6 +22,14 @@
 | [`get-it-on-gitlab-light.svg`](get-it-on-gitlab-light.svg) | 665×192 | White variant with a black border |
 | [`get-it-on-gitgud.svg`](get-it-on-gitgud.svg) | 665×192 | Black button with the GitGud logo |
 | [`get-it-on-gitgud-light.svg`](get-it-on-gitgud-light.svg) | 665×192 | White variant with a black border |
+| [`clone-it-from-github.svg`](clone-it-from-github.svg) | 665×192 | Black "Clone it from GitHub" button, for a link to the source repository |
+| [`clone-it-from-github-light.svg`](clone-it-from-github-light.svg) | 665×192 | White variant with a black border |
+| [`clone-it-from-gitlab.svg`](clone-it-from-gitlab.svg) | 665×192 | Black "Clone it from GitLab" button, for a link to the source repository |
+| [`clone-it-from-gitlab-light.svg`](clone-it-from-gitlab-light.svg) | 665×192 | White variant with a black border |
+| [`clone-it-from-codeberg.svg`](clone-it-from-codeberg.svg) | 665×192 | Black "Clone it from Codeberg" button, for a link to the source repository |
+| [`clone-it-from-codeberg-light.svg`](clone-it-from-codeberg-light.svg) | 665×192 | White variant with a black border |
+| [`clone-it-from-gitgud.svg`](clone-it-from-gitgud.svg) | 665×192 | Black "Clone it from GitGud" button, for a link to the source repository |
+| [`clone-it-from-gitgud-light.svg`](clone-it-from-gitgud-light.svg) | 665×192 | White variant with a black border |
 
 Each SVG has a PNG of the same name at twice the size (1330×384), for places that do not take SVG.
 

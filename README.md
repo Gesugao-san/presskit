@@ -14,6 +14,10 @@ Press kit of [gesu](https://github.com/Gesugao-san/scoop-bucket), a personal [Sc
 | ![Add to ObtainX](badges/add-to-obtainx.svg) | ![Add to ObtainX](badges/add-to-obtainx-light.svg) |
 | ![Get it on GitLab](badges/get-it-on-gitlab.svg) | ![Get it on GitLab](badges/get-it-on-gitlab-light.svg) |
 | ![Get it on GitGud](badges/get-it-on-gitgud.svg) | ![Get it on GitGud](badges/get-it-on-gitgud-light.svg) |
+| ![Clone it from GitHub](badges/clone-it-from-github.svg) | ![Clone it from GitHub](badges/clone-it-from-github-light.svg) |
+| ![Clone it from GitLab](badges/clone-it-from-gitlab.svg) | ![Clone it from GitLab](badges/clone-it-from-gitlab-light.svg) |
+| ![Clone it from Codeberg](badges/clone-it-from-codeberg.svg) | ![Clone it from Codeberg](badges/clone-it-from-codeberg-light.svg) |
+| ![Clone it from GitGud](badges/clone-it-from-gitgud.svg) | ![Clone it from GitGud](badges/clone-it-from-gitgud-light.svg) |
 
 The bucket itself is on Scoop (and so in UniGetUI); the other buttons are for other projects that publish there, linked to their own package pages (`https://winstall.app/apps/<Id>` or `https://community.chocolatey.org/packages/<id>`, say).
 
