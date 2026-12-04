@@ -1,10 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="665" height="192" viewBox="0 0 665 192" role="img" aria-label="Install with Chocolatey">
   <title>Install with Chocolatey</title>
   <rect width="665" height="192" rx="28" fill="#000000"/>
-  <svg x="49.199999999999996" y="37.199999999999996" width="117.60000000000001" height="117.60000000000001" viewBox="12.000 22.000 233.000 210.000" preserveAspectRatio="xMidYMid meet" overflow="visible"><title>Chocolatey</title>
-  
-  
-  <path fill="#7CB3E6" d="M12 22 L40 30 L76 30 L215 30 L215 157 L237 178 L227 197 L245 232 L215 222 L40 222
+  <svg x="49.199999999999996" y="37.199999999999996" width="117.60000000000001" height="117.60000000000001" viewBox="12.000 22.000 233.000 210.000" preserveAspectRatio="xMidYMid meet" overflow="visible"><path fill="#7CB3E6" d="M12 22 L40 30 L76 30 L215 30 L215 157 L237 178 L227 197 L245 232 L215 222 L40 222
                           L12 232 L26 200 L12 175 L26 150 L12 125 L26 102 L12 77 L26 64 Z"/>
   
   <path fill="#96C5F0" d="M40 30 L54 40 L54 212 L40 222 Z"/>

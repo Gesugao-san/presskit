@@ -189,6 +189,10 @@ def embed_logo(svg_text: str, prefix: str, box: tuple[float, float, float], view
     # invalid XML, and GitHub shows its alt text instead of the image.
     body = re.sub(r"<sodipodi:namedview\b[^>]*?(/>|>.*?</sodipodi:namedview>)", "", body, flags=re.S)
     body = re.sub(r'\s(?:inkscape|sodipodi):[\w-]+="[^"]*"', "", body)
+    # RDF license metadata (<metadata> with rdf:, cc:, dc: and links to
+    # creativecommons.org) and the logo's own <title>: GitHub rejects an
+    # image with them as an "invalid image source", and a button needs neither.
+    body = re.sub(r"<metadata\b.*?</metadata>|<title\b.*?</title>", "", body, flags=re.S)
     body = re.sub(r'\bid="([^"]+)"', rf'id="{prefix}\1"', body)
     body = re.sub(r"url\(#([^)]+)\)", rf"url(#{prefix}\1)", body)
     body = re.sub(r'href="#([^"]+)"', rf'href="#{prefix}\1"', body)
