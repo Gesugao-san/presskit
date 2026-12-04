@@ -8,11 +8,13 @@ For each store: take its official badge, unchanged, into [`badges/stores/`](badg
 
 | Store | Status |
 |---|---|
-| Huawei AppGallery, Samsung Galaxy Store, Xiaomi GetApps, Honor, Oppo, Vivo | Manufacturer stores, official badges on their developer sites |
-| Aptoide, TapTap, Zapstore | Official badges, if they publish any |
-| Snap Store, AUR | Other platforms, maybe |
+| Huawei AppGallery | Official "Explore it on AppGallery" badge, but only from AppGallery Connect (Distribute > AppGallery Download > Badge links) with a developer account; no public download |
+| Samsung Galaxy Store | Official "Available on Galaxy Store" badge (black or white, PNG or EPS, 30+ languages), but only from Seller Portal (Promotion > Badges) with a seller account; for promoting apps in Galaxy Store only |
+| Xiaomi GetApps | No public badge found |
+| Honor, Oppo, Vivo, Aptoide, TapTap, Zapstore | Not looked into yet |
+| AUR | Other platform, maybe |
 
-Done: Google Play, App Store, Microsoft Store, Amazon Appstore, F-Droid, IzzyOnDroid, Accrescent, Flathub, Obtainium, Codeberg, GitHub (community badge) in [`badges/stores/`](badges/stores/README.md); ObtainX, GitLab and GitGud as our own buttons.
+Done: Google Play, App Store, Microsoft Store, Amazon Appstore, Snap Store, F-Droid, IzzyOnDroid, Accrescent, Flathub, Obtainium, Codeberg, GitHub (community badge) in [`badges/stores/`](badges/stores/README.md); ObtainX, GitLab and GitGud as our own buttons.
 
 ## Clickable UniGetUI links (idea)
 
